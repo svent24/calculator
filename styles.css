@@ -1,0 +1,155 @@
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --muted: #94a3b8;
+  --text: #e5e7eb;
+  --accent: #22c55e;
+  --danger: #ef4444;
+  --input: #1f2937;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(180deg, #416fcb, #3a65c7);
+  color: var(--text);
+}
+.wrap {
+  max-width: 1600px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+.grid {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+.card {
+  background: var(--card);
+  border: 1px solid #1f2937;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+h1 {
+  font-size: 28px;
+  margin: 0 0 12px;
+}
+h2 {
+  font-size: 18px;
+  margin: 8px 0 12px;
+  color: #cbd5e1;
+}
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #cbd5e1;
+  margin: 8px 0;
+}
+input[type="number"],
+input[type="text"],
+select {
+  width: 200px;
+  background: var(--input);
+  border: 1px solid #334155;
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+.kpi {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.pill {
+  background: #0b1220;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 12px;
+}
+.pill h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+.pill .v {
+  font-size: 22px;
+  font-weight: 800;
+}
+.hl {
+  color: #22c55e;
+}
+.negative {
+  color: #ef4444;
+  font-weight: 800;
+}
+.positive {
+  color: #39ff14;
+  font-weight: 800;
+}
+.small {
+  font-size: 12px;
+}
+.footer {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #93a3b8;
+}
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.note {
+  font-size: 12px;
+  color: #a5b4fc;
+}
+code {
+  background: #0b1220;
+  border: 1px solid #1f2937;
+  border-radius: 8px;
+  padding: 2px 6px;
+}
+.info {
+  font-size: 12px;
+  color: #a5b4fc;
+  margin-top: 6px;
+}
+/* Карточка-выделение для итоговой прибыли (месяц) */
+.profit-card {
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s,
+    transform 0.15s;
+}
+.profit-card .v {
+  font-size: 24px;
+} /* чуть крупнее сумму */
+.profit-card.good {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.1);
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25) inset;
+}
+.profit-card.bad {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2) inset;
+}

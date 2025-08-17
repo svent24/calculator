@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Калькулятор выплат за работника</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Калькулятор выплат за работника</h1>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Входные данные</h2>
+          <div class="row">
+            <label
+              >Ставка клиента (€ / час)
+              <input id="rateClient" type="text" value="26"
+            /></label>
+          </div>
+          <div class="row">
+            <label
+              >Зарплата работника brutto (€ / час)
+              <input id="wageGross" type="text" value="14"
+            /></label>
+          </div>
+          <div class="row">
+            <label
+              >Часы работы в месяц
+              <input id="hours" type="number" value="220" min="0"
+            /></label>
+          </div>
+          <hr style="border-color: #1f2937; margin: 14px 0" />
+          <h2>Ставки взносов работодателя, % от brutto</h2>
+          <div class="two">
+            <label
+              >TyEL (työeläkevakuutus) %
+              <input id="tyel" type="text" value="17.38"
+            /></label>
+            <label
+              >Sotu (sosiaaliturvamaksu) %
+              <input id="sotu" type="text" value="1.87"
+            /></label>
+            <label
+              >Työttömyysvakutus (безработица) %
+              <input id="unemp" type="text" value="0.20"
+            /></label>
+            <label
+              >Tapahtumavakutus (несчастный случай) %
+              <input id="accident" type="text" value="6.00"
+            /></label>
+            <label
+              >Ryhmähenkivakuutus (групповая жизнь) %
+              <input id="groupLife" type="text" value="0.06"
+            /></label>
+            <label
+              >Yhteisövero (корп. налог) %
+              <input id="cit" type="text" value="20"
+            /></label>
+          </div>
+          <hr style="border-color: #1f2937; margin: 14px 0" />
+          <h2>Зарплата директора</h2>
+          <div class="row">
+            <label style="justify-content: flex-start; gap: 10px"
+              >Режим ввода
+              <select id="dirMode">
+                <option value="gross" selected>BRUTTO</option>
+                <option value="net">NETTO(на руки)</option>
+              </select>
+            </label>
+          </div>
+          <div class="row" id="dirGrossRow">
+            <label
+              >BRUTTO директора (€ / месяц)
+              <input id="dirGross" type="text" value="0"
+            /></label>
+          </div>
+          <div class="row" id="dirNetRow" style="display: none">
+            <label
+              >NETTO директора (€ / месяц)
+              <input id="dirNet" type="text" value="0"
+            /></label>
+          </div>
+
+          <div class="two">
+            <label
+              >TyEL директора % <input id="dirEmpTyel" type="text" value="7.15"
+            /></label>
+            <label
+              >SOTU директора %
+              <input id="dirEmpUnemp" type="text" value="1.50"
+            /></label>
+            <label
+              >VERO директора % <input id="dirIncomeTax" type="text" value="20"
+            /></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Итог: € / час (без учёта зарплаты директора)</h2>
+          <div class="kpi">
+            <div class="pill">
+              <h3>Стоимость работника для компании (час)</h3>
+              <div class="v" id="costHour">0,00 €</div>
+              <div class="small muted">ЗП + ввыплаты фирмы</div>
+            </div>
+            <div class="pill">
+              <h3>Прибыль до VERO</h3>
+              <div class="v hl" id="profitPre">0,00 €</div>
+            </div>
+            <div class="pill">
+              <h3>Налог на прибыль 20% (Yhteisövero)</h3>
+              <div class="v danger" id="citAmt">0,00 €</div>
+            </div>
+
+            <div class="pill">
+              <h3>Прибыль компании (после уплаты налога на прибыль)</h3>
+              <div class="v hl" id="profitPost">0,00 €</div>
+            </div>
+          </div>
+
+          <h2 style="margin-top: 16px; color: green">
+            Итоги за месяц (без учёта зарплаты директора)
+          </h2>
+          <div class="kpi" style="border: 2px solid green; padding: 10px">
+            <div class="pill">
+              <h3>Выручка компании</h3>
+              <div class="v" id="revenueMonth">0,00 €</div>
+            </div>
+            <div class="pill">
+              <h3>Расходы на зарплату работника</h3>
+              <div class="v" id="wageMonthNoDir">0,00 €</div>
+            </div>
+            <div class="pill">
+              <h3>Взносы работодателя за работника</h3>
+              <div class="v" id="contribMonthNoDir">0,00 €</div>
+            </div>
+            <div class="pill">
+              <h3 style="color: green">Прибыль до VERO (без директора)</h3>
+              <div class="v hl" id="profitPreMonthNoDir">0,00 €</div>
+            </div>
+
+            <div class="pill">
+              <h3>Прибыль после VERO (без директора)</h3>
+              <div class="v hl" id="profitMonthNoDir">0,00 €</div>
+            </div>
+          </div>
+          <h2 style="margin-top: 16px">
+            Итоги за месяц (с учётом зарплаты директора)
+          </h2>
+          <div class="kpi">
+            <div class="pill">
+              <h3>Расходы на зарплату работника</h3>
+              <div class="v" id="wageMonth">0,00 €</div>
+              <div class="small muted">BRUTTO × часы</div>
+            </div>
+            <div class="pill">
+              <h3>Взносы работодателя за работника</h3>
+              <div class="v" id="contribMonth">0,00 €</div>
+              <div class="small muted">Сумма взносов × часы</div>
+            </div>
+            <div class="pill">
+              <h3>BRUTTO директора (мес)</h3>
+              <div class="v" id="dirGrossMonth">0,00 €</div>
+              <div class="small muted">Рассчитано из режима ввода</div>
+            </div>
+            <div class="pill">
+              <h3>На руки директору (мес)</h3>
+              <div class="v" id="dirNetMonth">0,00 €</div>
+              <div class="small muted">После его взносов и подоходного</div>
+            </div>
+            <div class="pill">
+              <h3>Стоимость директора для фирмы</h3>
+              <div class="v" id="dirCostMonth">0,00 €</div>
+            </div>
+            <div class="pill profit-card" id="profitMonthCard">
+              <h3>Прибыль после VERO (мес)</h3>
+              <div class="v" id="profitMonth">0,00 €</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
